@@ -1,0 +1,1 @@
+PASS: Mac simulated automation integration (not physical BLE)

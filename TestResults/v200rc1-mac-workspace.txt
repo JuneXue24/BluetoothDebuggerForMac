@@ -1,0 +1,1 @@
+PASS: Mac simulated workspace integration (not physical BLE)

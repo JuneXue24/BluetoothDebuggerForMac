@@ -1,0 +1,1 @@
+Mac simulated session integration checks passed (no physical Bluetooth)

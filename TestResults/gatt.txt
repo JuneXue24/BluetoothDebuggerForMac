@@ -1,0 +1,52 @@
+PASS duplicate UUIDs distinct instance keys
+PASS descriptor parent
+PASS read properties
+PASS write properties
+PASS standard UUID name short
+PASS canonical UUID name
+PASS descriptor UUID name
+PASS custom Combo TX
+PASS custom Nordic RX
+PASS custom FFE
+PASS unknown UUID nil
+PASS case insensitive search
+PASS ready target
+PASS GATT-only target
+PASS not during discovery
+PASS not after disconnect
+PASS epoch isolation
+PASS busy operation gate
+PASS per-device value isolation
+PASS value snapshot bounded
+PASS descriptor textual value
+PASS event buffer bounded
+PASS rediscovery invalidates old target
+PASS invalid RSSI ignored
+PASS RSSI coalesced
+PASS RSSI bounded
+PASS manufacturer little endian
+PASS known company
+PASS short manufacturer packet
+PASS HEX valid
+PASS HEX odd rejected
+PASS HEX invalid rejected
+PASS UTF8 roundtrip
+PASS ASCII validation
+PASS JSON validation
+PASS JSON pretty print
+PASS invalid UTF8
+PASS profile roundtrip
+PASS profile normalized
+PASS invalid profile rejected
+PASS future version rejected
+PASS valid write
+PASS read characteristic not writable
+PASS oversize rejected
+PASS empty rejected
+PASS without response repeat rejected
+PASS benchmark bound
+PASS benchmark count limit
+PASS unknown limit rejects
+PASS overflow input rejected
+PASS throughput calculation
+51 GATT explorer checks passed

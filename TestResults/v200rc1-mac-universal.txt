@@ -1,0 +1,1 @@
+PASS: macOS TCP loopback automation, ownership and session generations (no external network)

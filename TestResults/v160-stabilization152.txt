@@ -1,0 +1,1 @@
+PASS: atomic per-device leases, retry policy, descriptor whitelist, UUID lookup, shortcuts, in-flight cancellation and unrelated queue preservation

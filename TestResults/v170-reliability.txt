@@ -1,0 +1,53 @@
+PASS connect before deadline
+PASS connect deadline
+PASS discovery replaces old deadline
+PASS subscription deadline
+PASS ready disarms deadline
+PASS disconnect timeout
+PASS new connection generation
+PASS snapshot allows unrelated ready device
+PASS snapshot fails on target loss
+PASS snapshot rejects same-ID reconnect
+PASS payload snapshot immutable
+PASS enqueue message A1
+PASS enqueue message A2
+PASS enqueue independent B
+PASS chunk bounded by MTU
+PASS single outstanding chunk
+PASS B independent while A waiting
+PASS first chunk ack
+PASS second chunk ordered
+PASS failure reports no confirmed bytes
+PASS failure isolated to message and partial progress
+PASS next message survives failure
+PASS next message delivered
+PASS submission distinct from application ack
+PASS other device not mutated
+PASS cancel remaining task
+PASS cancel setup
+PASS unrelated task setup
+PASS cancel waits for outstanding callback
+PASS inflight cancellation outcome
+PASS cancel does not erase unrelated task
+PASS disconnect clears queued and inflight
+PASS late callback on cleared queue ignored
+PASS TTL enqueue
+PASS expired message never sent
+PASS reject oversized message
+PASS 64KiB boundary
+PASS backpressure
+PASS message count bounded
+PASS A partial frame buffered
+PASS B parses own frame
+PASS A split and coalesced frames
+PASS each decoded frame contributes a sample; devices isolated
+PASS bad frame recovery
+PASS pause records no samples but updates latest
+PASS bounded waveform
+PASS independent simulation phases
+PASS drop fault isolated
+PASS checksum fault
+PASS journal rotates and bounds files
+PASS journal raw bytes roundtrip
+PASS export JSONL
+52 reliability checks passed

@@ -1,0 +1,1 @@
+PASS: all Swift source/test syntax and Bash syntax

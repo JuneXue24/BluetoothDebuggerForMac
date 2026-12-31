@@ -1,0 +1,62 @@
+PASS: Modbus RTU 9600bps T3.5 formula
+PASS: Modbus RTU 115200bps T3.5 + USB margin
+PASS: Modbus RTU silence fragment 1 buffered
+PASS: Modbus RTU silence fragment 2 buffered
+PASS: Modbus RTU silence not elapsed yet
+PASS: Modbus RTU silence flush valid frame & FC name
+PASS: Modbus RTU frame A buffered
+PASS: Modbus RTU silence gap flushes previous frame
+PASS: Modbus RTU second frame flushed
+PASS: Modbus RTU exception decoding
+PASS: Modbus RTU >256B reset
+PASS: StreamingJSON concatenated, escaped braces, noise & error recovery
+PASS: StreamingJSON numeric extraction
+PASS: StreamingJSON multi-line fragment 1
+PASS: StreamingJSON multi-line + quoted JSONPath
+PASS: StreamingJSON oversized object recovery
+PASS: SampleDecoder .jsonStream
+PASS: StreamingCaptureReader >32768 total samples across 5 files
+PASS: StreamingCaptureReader cross-segment exact boundary slice
+PASS: StreamingCaptureReader LRU cache bounded at offset 0
+PASS: StreamingCaptureReader LRU cache bounded at offset 10000
+PASS: StreamingCaptureReader LRU cache bounded at offset 20000
+PASS: StreamingCaptureReader LRU cache bounded at offset 30000
+PASS: StreamingCaptureReader LRU cache bounded at offset 40000
+PASS: StreamingCaptureReader rejects gaps
+PASS: WaveformDecimator 100k samples spike preservation (16.59 ms)
+PASS: EmbeddedWaveEvidence preview & FFT peak
+PASS: AutoReport HTML embeds SVG charts & escapes XSS
+PASS: F401/F407 package & CCM specs
+PASS: F407 CCM rejected for DMA buffer
+PASS: F407 SRAM allowed for DMA buffer
+PASS: F401 96KiB SRAM upper bound enforced
+PASS: F401/F407 USART3 isolation
+PASS: LQFP64 vs LQFP100 pin option isolation
+PASS: DMA2_Stream2 conflict detection
+PASS: USART SPL driver F401RE USART2
+PASS: DMA SPL driver F407VG USART3 + CCM guard
+PASS: FreeRTOS comm task template
+PASS: USART SPL rejects F407-only USART3 on F401RE
+PASS: SmartLock default safe read-only profile
+PASS: W25Q64 4-chunk sector-aligned package
+PASS: W25Q64 verify & reassemble round-trip
+PASS: W25Q64 8MiB boundary rejected
+PASS: Third-party external interfaces default unverified
+PASS: ExternalInterfaceAudit read-only local inspection
+PASS: Renode valid loopback snippet
+PASS: Renode rejects non-loopback host
+PASS: Renode ECONNREFUSED diagnostic
+PASS: EmbeddedProjectStore save/load round-trip
+PASS: CommandSafetyGuard high-risk detection
+PASS: Legacy AutoReport backward compatibility
+PASS: ConfigMigration legacy store schema detection
+PASS: ConfigMigration atomic backup created
+PASS: ResourceBudgetController measures disk buckets
+PASS: ResourceBudgetController purge preserves store.json & EmbeddedProjects
+PASS: AppDiagnostics bounded ring (200)
+PASS: AppDiagnostics crash breadcrumb round-trip
+PASS: AppDiagnostics JSON export bundle
+PASS: AppDiagnostics breadcrumb clear
+RC1 portable checks: 59/59 passed
+STM32F401RET6 SPL USART + SPL DMA + FreeRTOS stub C99 compile/run PASS
+STM32F407VGT6 SPL USART + SPL DMA + FreeRTOS stub C99 compile/run PASS

@@ -1,0 +1,1 @@
+Mac GATT virtual integration passed (not physical BLE)

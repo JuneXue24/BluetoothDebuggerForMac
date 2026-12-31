@@ -1,0 +1,57 @@
+PASS: F401RE resource sizes
+PASS: F407VG resource sizes
+PASS: target resource isolation USART3
+PASS: target resource isolation ADC3
+PASS: target resource isolation CAN1
+PASS: target resource isolation DAC
+PASS: target resource isolation TIM8
+PASS: ambiguous target detection
+PASS: project family detection
+PASS: project MCU detection
+PASS: Keil and Eclipse metadata
+PASS: CubeMX metadata
+PASS: symlink skip
+PASS: DTD rejected
+PASS: direct symlink rejected
+PASS: Intel HEX extended linear address
+PASS: HEX checksum rejected
+PASS: HEX missing EOF rejected
+PASS: HEX overlap rejected
+PASS: ELF ARM load segment
+PASS: ELF bounds rejected
+PASS: BIN address not inferred
+PASS: generated frame matches existing parser
+PASS: frame limit
+PASS: invalid UART generation rejected
+PASS: ADC interleaved format
+PASS: ADC truncated rejected
+PASS: ADC range rejected
+PASS: nested JSONPath
+PASS: JSONPath bounds and boolean
+PASS: unsupported wildcard rejected
+PASS: NDJSON fragment
+PASS: NDJSON multiple frames
+PASS: NDJSON bounded recovery
+PASS: Modbus TCP split
+PASS: Modbus TCP coalesced
+PASS: Modbus invalid MBAP
+PASS: RTU requires explicit boundary
+PASS: NDJSON live decoder
+PASS: capture project roundtrip
+PASS: continuous segment reconstruction
+PASS: overlap rejected
+PASS: gap rejected
+PASS: Renode socket command and port limit
+PASS: evidence manifest roundtrip
+PASS: live ADC frame/channel selection
+PASS: ADC duplicate sequence halts channel
+PASS: ADC contiguous packets
+PASS: ADC rate mismatch rejected
+PASS: ADC CRC error halts channel
+PASS: report waveform summary
+PASS: report unrelated capture rejected
+Embedded checks: 52/52 passed
+C99 CRC, binary frame, ADC, NDJSON, callback, bounds and Swift byte-for-byte checks PASS
+STM32F401RET6 generated C99 host compile/run PASS
+C99 CRC, binary frame, ADC, NDJSON, callback, bounds and Swift byte-for-byte checks PASS
+STM32F407VGT6 generated C99 host compile/run PASS

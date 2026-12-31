@@ -1,0 +1,80 @@
+PASS: minimum
+PASS: maximum
+PASS: mean
+PASS: RMS
+PASS: peak to peak
+PASS: frequency interpolation
+PASS: period
+PASS: empty wave
+PASS: nonfinite wave
+PASS: DC frequency unknown
+PASS: rectangular one-sided bins
+PASS: rectangular peak frequency
+PASS: rectangular coherent gain
+PASS: rectangular integrated PSD
+PASS: hann one-sided bins
+PASS: hann peak frequency
+PASS: hann coherent gain
+PASS: hann integrated PSD
+PASS: hamming one-sided bins
+PASS: hamming peak frequency
+PASS: hamming coherent gain
+PASS: hamming integrated PSD
+PASS: blackman one-sided bins
+PASS: blackman peak frequency
+PASS: blackman coherent gain
+PASS: blackman integrated PSD
+PASS: DC not doubled
+PASS: Nyquist not doubled
+PASS: direct DFT bin 0
+PASS: direct DFT bin 1
+PASS: direct DFT bin 2
+PASS: direct DFT bin 3
+PASS: direct DFT bin 4
+PASS: reject non-power-of-two
+PASS: reject zero rate
+PASS: ring wrap order
+PASS: nonfinite dropped
+PASS: rising post trigger
+PASS: falling trigger
+PASS: fragment and stale generation isolation
+PASS: independent device and endian
+PASS: task and run correlation
+PASS: disconnect stops capture
+PASS: datagram boundaries never stitch
+PASS: JSON number
+PASS: JSON boolean rejected
+PASS: exact MQTT topic routing
+PASS: million-sample bounded model
+PASS: snapshot round trip
+PASS: CSV metadata header
+PASS: CSV formula protection
+PASS: binary magic
+PASS: binary layout and LE Float64
+PASS: archive read
+PASS: archive rotation
+PASS: CRC8 check vector
+PASS: Modbus CRC16 check vector
+PASS: CRC32 check vector
+PASS: signed big endian
+PASS: little endian field
+PASS: bounds
+PASS: partial header
+PASS: fragmented CRC frame
+PASS: corruption and resync
+PASS: frame statistics
+PASS: dynamic invalid length resync
+PASS: Modbus RTU valid
+PASS: RTU bad CRC
+PASS: MBAP exception
+PASS: MBAP protocol rejected
+PASS: first segment and run metadata
+PASS: no duplicate segment
+PASS: ring overwrite gap counted
+PASS: disk worker drains
+PASS: disk segments bounded and no duplicate data
+PASS: live parser generation/topic isolation
+PASS: live message boundary isolation
+PASS: live frame parser
+PASS: live parser stops on lost generation
+Analysis checks: 79/79 passed

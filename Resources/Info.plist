@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>zh_CN</string>
+	<key>CFBundleDisplayName</key>
+	<string>蓝牙调试器</string>
+	<key>CFBundleExecutable</key>
+	<string>BlueGlassDebugger</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIconName</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.blueglass.btdebugger.mac</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>蓝牙调试器</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>2.0.0-rc.1</string>
+	<key>CFBundleVersion</key>
+	<string>11</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.developer-tools</string>
+	<key>LSArchitecturePriority</key>
+	<array>
+		<string>arm64</string>
+	</array>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>蓝牙调试器需要使用蓝牙来扫描并连接 HC-05、HC-06、JDY、BLE 等单片机串口蓝牙模块。</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>蓝牙调试器需要使用蓝牙与外部嵌入式硬件设备进行双向串口数据收发与波形调试。</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>通用通信工作区需要访问用户指定的局域网设备及 MQTT 服务。</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+</dict>
+</plist>

@@ -1,0 +1,103 @@
+import Foundation
+@main struct ReliabilityChecks {
+    static func main() throws {
+        var count = 0
+        func check(_ value: @autoclosure () -> Bool, _ name: String) {
+            precondition(value(), name); count += 1; print("PASS \(name)")
+        }
+        var session = DeviceSession(); let original = session.generation
+        session.transition(.connecting, now: 100, timeout: 15)
+        check(!session.expired(at: 114.99), "connect before deadline")
+        check(session.expired(at: 115), "connect deadline")
+        session.transition(.discovering, now: 110, timeout: 12)
+        check(session.phase == .discovering && !session.expired(at: 115), "discovery replaces old deadline")
+        session.transition(.subscribing, now: 120, timeout: 10)
+        check(session.expired(at: 130), "subscription deadline")
+        session.transition(.ready, now: 125)
+        check(session.generation == original && !session.expired(at: 1000), "ready disarms deadline")
+        session.transition(.disconnecting, now: 130, timeout: 8)
+        check(session.expired(at: 138), "disconnect timeout")
+        let another = DeviceSession().generation
+        check(original != another, "new connection generation")
+        let snapshot = SendSnapshot(payload: Data([1,2]), targets: ["A":original,"B":another], interval: 0.2)
+        check(snapshot.isValid(["A":original,"B":another,"C":UUID()]), "snapshot allows unrelated ready device")
+        check(!snapshot.isValid(["A":original]), "snapshot fails on target loss")
+        check(!snapshot.isValid(["A":UUID(),"B":another]), "snapshot rejects same-ID reconnect")
+        var edited = snapshot.payload; edited[0] = 9
+        check(snapshot.payload == Data([1,2]), "payload snapshot immutable")
+        var a = MessageQueue(), b = MessageQueue()
+        let m1 = UUID(), m2 = UUID(), m3 = UUID(), task = UUID(), otherTask = UUID()
+        check(a.enqueue(Data(0..<50), id: m1, task: task, now: 0), "enqueue message A1")
+        check(a.enqueue(Data([99]), id: m2, task: otherTask, now: 0), "enqueue message A2")
+        check(b.enqueue(Data([8,9]), id: m3, task: otherTask, now: 0), "enqueue independent B")
+        check(a.next(limit: 20, now: 0)?.data == Data(0..<20), "chunk bounded by MTU")
+        check(a.next(limit: 20, now: 0) == nil, "single outstanding chunk")
+        check(b.next(limit: 1, now: 0)?.data == Data([8]), "B independent while A waiting")
+        check(a.acknowledge(success: true) == 20, "first chunk ack")
+        check(a.next(limit: 20, now: 1)?.data == Data(20..<40), "second chunk ordered")
+        check(a.acknowledge(success: false, reason: "test failure") == 0, "failure reports no confirmed bytes")
+        let failed = a.drainEvents()
+        check(failed.count == 1 && failed[0].id == m1 && failed[0].sent == 20 && failed[0].state == .failed, "failure isolated to message and partial progress")
+        check(a.next(limit: 20, now: 1)?.id == m2, "next message survives failure")
+        check(a.acknowledge(success: true) == 1 && a.pending == 0, "next message delivered")
+        check(a.drainEvents().first?.state == .submitted, "submission distinct from application ack")
+        check(b.pending == 2 && b.inFlight == 1, "other device not mutated")
+        _ = b.acknowledge(success: true)
+        b.cancel(task: otherTask)
+        check(b.drainEvents().first?.state == .cancelled && b.isEmpty, "cancel remaining task")
+        check(a.enqueue(Data([1,2,3]), id: m1, task: task, now: 10), "cancel setup")
+        check(a.enqueue(Data([4]), id: m2, task: otherTask, now: 10), "unrelated task setup")
+        _ = a.next(limit: 1, now: 10); a.cancel(task: task)
+        check(a.inFlight == 1 && a.next(limit: 1, now: 10) == nil, "cancel waits for outstanding callback")
+        _ = a.acknowledge(success: true)
+        check(a.drainEvents().first?.state == .cancelled, "inflight cancellation outcome")
+        check(a.next(limit: 10, now: 10)?.id == m2, "cancel does not erase unrelated task")
+        a.clear(reason: "disconnect")
+        check(a.isEmpty && a.inFlight == 0 && a.drainEvents().first?.state == .cancelled, "disconnect clears queued and inflight")
+        check(a.acknowledge(success: true) == 0, "late callback on cleared queue ignored")
+        check(a.enqueue(Data([1]), id: m1, task: nil, now: 20, ttl: 1), "TTL enqueue")
+        check(a.next(limit: 1, now: 21) == nil && a.drainEvents().first?.state == .expired, "expired message never sent")
+        check(!a.enqueue(Data(repeating: 0, count: 65537), id: UUID(), task: nil, now: 0), "reject oversized message")
+        check(a.enqueue(Data(repeating: 0, count: 65536), id: UUID(), task: nil, now: 0), "64KiB boundary")
+        check(!a.enqueue(Data([1]), id: UUID(), task: nil, now: 0), "backpressure")
+        a.clear(reason: "reset"); _ = a.drainEvents()
+        for _ in 0..<256 { precondition(a.enqueue(Data([0]), id: UUID(), task: nil, now: 0)) }
+        check(!a.enqueue(Data([0]), id: UUID(), task: nil, now: 0), "message count bounded")
+        var def = PacketDefinition(); def.bytes = [PacketVariable(name: "value", type: .byte, value: 1)]
+        let variable = def.bytes[0].id, first = PacketCodec.encode(def)
+        def.bytes[0].value = 2; let second = PacketCodec.encode(def)
+        var da = DeviceDecoder(), db = DeviceDecoder()
+        check(da.feed(first.prefix(2), definition: def, record: true).valid == 0, "A partial frame buffered")
+        check(db.feed(second, definition: def, record: true).valid == 1, "B parses own frame")
+        check(da.feed(first.dropFirst(2) + second, definition: def, record: true).valid == 2, "A split and coalesced frames")
+        check(da.histories[variable] == [1,2] && db.histories[variable] == [2], "each decoded frame contributes a sample; devices isolated")
+        var corrupt = first; corrupt[corrupt.count - 2] ^= 1
+        check(da.feed(corrupt + second, definition: def, record: true).errors == 1, "bad frame recovery")
+        _ = da.feed(first, definition: def, record: false)
+        check(da.histories[variable] == [1,2,2] && da.latest?.bytes.first?.value == 1, "pause records no samples but updates latest")
+        for _ in 0..<700 { _ = da.feed(second, definition: def, record: true) }
+        check(da.histories[variable]?.count == 600, "bounded waveform")
+        var simA = SimDeviceModel(phase: 0), simB = SimDeviceModel(phase: 1.7)
+        check(simA.tick() != simB.tick(), "independent simulation phases")
+        simA.fault = .drop
+        check(simA.response(first) == nil && simB.response(first) == first, "drop fault isolated")
+        simA.fault = .corrupt
+        check(simA.response(first) == corrupt, "checksum fault")
+        let tmp = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: tmp) }
+        let record = CommunicationRecord(timestamp: Date(timeIntervalSince1970: 0), deviceID: "A", direction: "TX", messageID: m1, data: first, status: "queued")
+        let size = try JSONEncoder().encode(record).count + 1
+        let journal = CommunicationJournal(folder: tmp, limit: UInt64(size * 2))
+        for _ in 0..<5 { journal.append(record) }; journal.flush()
+        let current = try Data(contentsOf: tmp.appendingPathComponent("communication.jsonl"))
+        let previous = try Data(contentsOf: tmp.appendingPathComponent("communication.previous.jsonl"))
+        check(current.count == size && previous.count == size * 2, "journal rotates and bounds files")
+        let decoded = try JSONDecoder().decode(CommunicationRecord.self, from: Data(current.dropLast()))
+        check(decoded == record, "journal raw bytes roundtrip")
+        let out = tmp.appendingPathComponent("export.jsonl")
+        try CommunicationJournal.export([record,record], to: out)
+        let export = try Data(contentsOf: out)
+        check(export.count == size * 2, "export JSONL")
+        print("\(count) reliability checks passed")
+    }
+}

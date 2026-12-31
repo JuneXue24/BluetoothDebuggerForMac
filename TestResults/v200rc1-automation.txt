@@ -1,0 +1,43 @@
+PASS: parallel targets
+PASS: unique message IDs
+PASS: pending effects accepted
+PASS: wrong receipt cannot advance
+PASS: fragmented synchronous echo
+PASS: cross-generation data ignored
+PASS: missing data timeout
+PASS: independent final results
+PASS: cancel blocks stale write and callback
+PASS: reconnect never resumes old sequence
+PASS: delivery timeout
+PASS: late callback rejected at deadline
+PASS: pause blocks steps
+PASS: resume preserves delay
+PASS: hard deadline even while paused
+PASS: HEX consumes matched prefix and keeps remainder
+PASS: exact mismatch fails
+PASS: JSON structural equality across chunks
+PASS: SUM8 pass
+PASS: SUM8 corrupt packet
+PASS: receive buffer bounded
+PASS: variable expansion, forward branch, bounded repeat
+PASS: loop completes
+PASS: capture feeds later send
+PASS: contains captures only matched bytes
+PASS: unresolved variable never sends
+PASS: explicit expected session end
+PASS: late disconnect fails
+PASS: unexpected disconnect fails
+PASS: bad HEX preflight
+PASS: bad JSON preflight
+PASS: invalid backward target
+PASS: disconnect only last
+PASS: project round trip
+PASS: import size limit
+PASS: empty targets rejected
+PASS: target limit
+PASS: HTML escaping
+PASS: CSV injection guard
+PASS: summary and CSV
+PASS: all templates validate
+PASS: 16-device execution budget stress
+PASS: 42 automation checks

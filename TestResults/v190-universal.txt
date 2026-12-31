@@ -1,0 +1,61 @@
+PASS default TCP configuration
+PASS reject invalid port
+PASS IPv6 literal
+PASS serial configuration
+PASS reject path traversal
+PASS reject unsupported baud
+PASS explicit IPv4 broadcast
+PASS reject IPv6 broadcast
+PASS reject invalid local port
+PASS MQTT configuration
+PASS reject wildcard publish
+PASS filter validation
+PASS password not part of serialized config
+PASS configuration round trip
+PASS fragmented MQTT header
+PASS CONNECT flags clean session/user/pass/will
+PASS protocol version and keepalive
+PASS remaining length fragmentation
+PASS coalesced frames
+PASS QoS1 retain payload roundtrip
+PASS SUBSCRIBE packet
+PASS UNSUBSCRIBE packet
+PASS QoS0 empty payload codec
+PASS reject malformed/oversized remaining length
+PASS reject malformed/oversized remaining length
+PASS reject malformed/oversized remaining length
+PASS invalid publish rejected
+PASS unsupported QoS2 rejected
+PASS reject zero packet ID
+PASS generation isolation
+PASS TCP independent queue
+PASS MQTT independent queue
+PASS in-flight cancellation isolated
+PASS report archive roundtrip
+PASS no unfinished run persistence
+PASS bounded report archive
+PASS MQTT automation template validates
+PASS multi-filter configuration
+PASS multi-filter SUBSCRIBE
+PASS multi-filter payload
+PASS multi-filter SUBACK
+PASS reject wrong SUBACK id/count
+PASS reject partial subscription failure
+PASS multi-filter UNSUBSCRIBE
+PASS reject duplicate filters
+PASS retained removal empty QoS1 publish
+PASS multi-TCP cap valid
+PASS multi-TCP cap enforced
+PASS accepted TCP peer cannot be re-opened as profile
+PASS optional extension compatibility
+PASS subscription request pending
+PASS no subscription before ACK
+PASS stale SUBACK ignored
+PASS matching SUBACK commits
+PASS multiple confirmed filters block automation
+PASS duplicate subscription rejected
+PASS UNSUBACK removes selected filter
+PASS reconnect clears confirmed runtime filters
+PASS explicit loopback simulation provenance
+PASS non-loopback simulation label rejected
+Universal transport checks: 60/60 passed

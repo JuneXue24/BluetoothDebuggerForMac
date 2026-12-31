@@ -1,0 +1,36 @@
+PASS: BLE adapter starts ready
+PASS: BLE ack write blocks concurrent write
+PASS: BLE ack write completes cleanly
+PASS: BLE adapter enforces MTU limit
+PASS: BLE adapter mid-flight terminate & RX forwarding
+PASS: SPP adapter starts ready
+PASS: SPP adapter retains owned write buffer
+PASS: SPP ignores stale/mismatched refcon
+PASS: SPP detects short write as failure
+PASS: SPP abrupt disconnect drains inflight buffer
+PASS: SPP rejects writes after disconnect
+PASS: SerialPortMonitor hotplug add/remove diff
+PASS: POSIX openpty created
+PASS: SerialTransport opened real POSIX PTY
+PASS: Real POSIX PTY fragmented Modbus RTU silence framing
+PASS: Real POSIX PTY bidirectional TX
+PASS: Real POSIX PTY abrupt disconnect detected
+PASS: UDP loopback session opened
+PASS: Real 127.0.0.1 UDP loopback echo
+PASS: MQTT loopback session opened
+PASS: Single confirmed MQTT filter allows automation
+PASS: MQTT dynamic SUBSCRIBE submitted
+PASS: Multi-filter MQTT blocks automation
+PASS: MQTT dynamic UNSUBSCRIBE submitted
+PASS: Single filter restored allows automation
+PASS: Dangerous automation blocked without explicit secondary confirmation
+PASS: MQTT QoS 1 echo automation started
+PASS: MQTT QoS 1 loopback automation passed
+PASS: Broker received real QoS 1 PUBLISH
+PASS: Automation report correlated matching MQTT capture waveform
+PASS: MQTT retained clear submitted
+PASS: MQTT retained clear QoS 1 verified against loopback broker
+PASS: MQTT graceful DISCONNECT verified
+PASS: Renode loopback TCP config accepted
+PASS: Renode error diagnostic produced: Renode 连接异常：本机 127.0.0.1:59997 拒绝连接：请确认 Renode 已启动并已执行 CreateServerSocketTerminal 59997。（本应用不会自动重启仿真或自动重连）。
+Mac RC1 integration checks: 35/35 passed (real loopback sockets & POSIX PTY; no external network/hardware/Renode binary)

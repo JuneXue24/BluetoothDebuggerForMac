@@ -1,0 +1,30 @@
+import Foundation
+@main struct MultiDeviceChecks {
+    static func main() {
+        precondition(UARTProfile.normalize("55535343fe7d4ae58fa99fafd205e455") == UARTProfile.combo.service)
+        precondition(UARTProfile.normalize("49535343884143f4a8d4ecbe34729bb3") == UARTProfile.combo.tx)
+        precondition(UARTProfile.normalize("495353431e4d4bd9ba6123c647249616") == UARTProfile.combo.rx)
+        precondition(UARTProfile.normalize("ffe1") == "0000FFE1-0000-1000-8000-00805F9B34FB")
+        precondition(UARTProfile.normalize("G123") == nil)
+        precondition(UARTProfile.normalize("ABCDE") == nil)
+        let saved = try! JSONEncoder().encode(["A": UARTProfile.combo, "B": .nordic])
+        precondition(try! JSONDecoder().decode([String: UARTProfile].self, from: saved) == ["A": .combo, "B": .nordic])
+        precondition(SendTargets.resolve(["A","B"], ready: ["B","C"]) == ["B"])
+        precondition(SendTargets.resolve([], ready: ["A"]) == [])
+        precondition(SendTargets.resolve(["A"], ready: ["B"]) == [])
+        var a = MessageQueue(), b = MessageQueue()
+        let payload = Data(0..<100), aID = UUID(), bID = UUID()
+        precondition(a.enqueue(payload, id: aID, task: nil, now: 0) && b.enqueue(payload, id: bID, task: nil, now: 0))
+        precondition(a.next(limit: 20, now: 0)?.data == payload.prefix(20))
+        precondition(a.next(limit: 20, now: 0) == nil)
+        precondition(b.next(limit: 31, now: 0)?.data == payload.prefix(31))
+        _ = b.acknowledge(success: true)
+        precondition(a.pending == 100 && b.pending == 69)
+        precondition(a.acknowledge(success: true) == 20)
+        precondition(a.next(limit: 20, now: 0)?.data == payload.dropFirst(20).prefix(20))
+        precondition(a.acknowledge(success: false) == 0 && a.pending == 0 && b.pending == 69)
+        precondition(b.enqueue(Data(repeating: 0, count: 65536), id: UUID(), task: nil, now: 0) == false)
+        b.clear(reason: "disconnect"); precondition(b.pending == 0 && b.inFlight == 0)
+        print("Multi-device model checks passed")
+    }
+}

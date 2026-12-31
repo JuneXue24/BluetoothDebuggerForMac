@@ -1,0 +1,3 @@
+Protocol checks passed
+Sample project checks passed
+Preference compatibility checks passed

@@ -1,0 +1,1 @@
+PASS: Swift app/test syntax parse and Bash syntax checks. No macOS SDK typecheck.

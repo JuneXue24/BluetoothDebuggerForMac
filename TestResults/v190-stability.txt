@@ -1,0 +1,1 @@
+PASS: 1000 receipt updates, terminal monotonicity, Codable roundtrip, timeline boundaries

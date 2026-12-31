@@ -1,0 +1,1 @@
+PASS: Swift syntax and Bash syntax (not macOS typecheck)
